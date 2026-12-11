@@ -23,11 +23,12 @@ jobs:
       - name: Build
         run: dotnet build PixelVault.slnx --no-restore --configuration Release
 
-      - name: Run UnitTests tests (Exercises)
+      - name: Run UnitTests tests (exercises)
         run: dotnet test tests/PixelVault.UnitTests --filter "FullyQualifiedName~PixelVault.UnitTests.Exercises." --no-build --configuration Release
 
-      - name: Run IntegrationTests tests (Answers)
+      - name: Run IntegrationTests tests (answers)
         run: dotnet test tests/PixelVault.IntegrationTests --filter "FullyQualifiedName~PixelVault.IntegrationTests.Answers." --no-build --configuration Release
 
-      - name: Run E2ETests tests (Answers)
-        run: dotnet test tests/PixelVault.E2ETests --filter "FullyQualifiedName~PixelVault.E2ETests.Answers." --no-build --configuration Release
+      - name: Run end-to-end tests (answers)
+        working-directory: tests/PixelVault.E2ETests
+        run: npx playwright test tests/answers
