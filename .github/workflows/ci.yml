@@ -23,11 +23,11 @@ jobs:
       - name: Build
         run: dotnet build PixelVault.slnx --no-restore --configuration Release
 
-      - name: Run unit tests (answers)
+      - name: Run UnitTests tests (Exercises)
         run: dotnet test tests/PixelVault.UnitTests --filter "FullyQualifiedName~PixelVault.UnitTests.Exercises." --no-build --configuration Release
 
-      - name: Run unit tests (answers)
+      - name: Run IntegrationTests tests (Answers)
         run: dotnet test tests/PixelVault.IntegrationTests --filter "FullyQualifiedName~PixelVault.IntegrationTests.Answers." --no-build --configuration Release
 
-      - name: Run unit tests (answers)
+      - name: Run E2ETests tests (Answers)
         run: dotnet test tests/PixelVault.E2ETests --filter "FullyQualifiedName~PixelVault.E2ETests.Answers." --no-build --configuration Release
